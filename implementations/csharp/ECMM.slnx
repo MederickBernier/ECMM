@@ -7,5 +7,6 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/ECMM.ArchitectureTests/ECMM.ArchitectureTests.csproj" />
+    <Project Path="tests/ECMM.Catalog.Tests/ECMM.Catalog.Tests.csproj" />
   </Folder>
 </Solution>
