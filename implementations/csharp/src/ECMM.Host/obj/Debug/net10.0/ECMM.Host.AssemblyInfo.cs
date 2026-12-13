@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ECMM.Host")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4cdcf984c703a38974766e9e7bf689d135cd9306")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+87c9a97f62e1e189fe1d4b8fa829838becf0f39c")]
 [assembly: System.Reflection.AssemblyProductAttribute("ECMM.Host")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ECMM.Host")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
