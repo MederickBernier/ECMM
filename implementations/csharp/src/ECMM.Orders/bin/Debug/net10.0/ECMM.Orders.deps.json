@@ -7,14 +7,30 @@
   "targets": {
     ".NETCoreApp,Version=v10.0": {
       "ECMM.Orders/1.0.0": {
+        "dependencies": {
+          "ECMM.Inventory": "1.0.0"
+        },
         "runtime": {
           "ECMM.Orders.dll": {}
+        }
+      },
+      "ECMM.Inventory/1.0.0": {
+        "runtime": {
+          "ECMM.Inventory.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
         }
       }
     }
   },
   "libraries": {
     "ECMM.Orders/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "ECMM.Inventory/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

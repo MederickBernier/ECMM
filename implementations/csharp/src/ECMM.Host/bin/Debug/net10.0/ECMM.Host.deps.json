@@ -33,6 +33,9 @@
         }
       },
       "ECMM.Orders/1.0.0": {
+        "dependencies": {
+          "ECMM.Inventory": "1.0.0"
+        },
         "runtime": {
           "ECMM.Orders.dll": {
             "assemblyVersion": "1.0.0.0",
