@@ -1,42 +1,58 @@
-using ArchUnitNET.Domain;
-using ArchUnitNET.Loader;
+using System.Text.RegularExpressions;
+
 using ArchUnitNET.Fluent;
 using ArchUnitNET.xUnit;
 
 using Xunit;
 
 using static ArchUnitNET.Fluent.ArchRuleDefinition;
-using ReflectionAssembly = System.Reflection.Assembly;
 
 namespace ECMM.ArchitectureTests;
 
 public sealed class ModuleIsolationTests
 {
-    private static readonly Architecture Architecture =
-        new ArchLoader()
-            .LoadAssemblies(
-                ReflectionAssembly.Load("ECMM.Catalog"),
-                ReflectionAssembly.Load("ECMM.Inventory"),
-                ReflectionAssembly.Load("ECMM.Orders"))
-            .Build();
-
-    [Fact]
-    public void Orders_must_not_depend_on_inventory_internals()
+    public static IEnumerable<object[]> ModulePairs()
     {
-        var inventoryInternals = Types()
+        foreach (var consumer in ArchitectureFixture.Modules)
+        {
+            foreach (var provider in ArchitectureFixture.Modules)
+            {
+                if (consumer.Name == provider.Name)
+                    continue;
+
+                yield return [consumer, provider];
+            }
+        }
+    }
+
+    [Theory]
+    [MemberData(nameof(ModulePairs))]
+    public void Modules_must_not_access_other_module_internals(
+        ModuleDefinition consumer,
+        ModuleDefinition provider)
+    {
+        var consumerPattern =
+            $"^{Regex.Escape(consumer.RootNamespace)}(\\.|$)";
+
+        var internalPattern =
+            $"^{Regex.Escape(provider.InternalNamespace)}(\\.|$)";
+
+        var forbiddenInternals = Types()
             .That()
-            .ResideInNamespaceMatching(
-                @"^ECMM\.Inventory\.Internal(\.|$)");
+            .ResideInNamespaceMatching(internalPattern);
 
         IArchRule rule = Types()
             .That()
-            .ResideInNamespaceMatching(
-                @"^ECMM\.Orders(\.|$)")
+            .ResideInNamespaceMatching(consumerPattern)
             .Should()
-            .NotDependOnAny(inventoryInternals)
+            .NotDependOnAny(forbiddenInternals)
             .Because(
-                "MFC-002: Orders must use Inventory's published contracts.");
+                $"MFC-002: {consumer.Name} must not depend on " +
+                $"{provider.Name}'s internal implementation.")
+            .WithoutRequiringPositiveResults();
 
-        rule.Check(Architecture);
+        rule.Check(ArchitectureFixture.Architecture);
+
+        rule.Check(ArchitectureFixture.Architecture);
     }
 }
