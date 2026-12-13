@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ECMM.Inventory.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+73c15a4b4607d195aa40e6bad367753ebf77e76e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+80c93980d69b59a8256b4438c307e2fde36f40df")]
 [assembly: System.Reflection.AssemblyProductAttribute("ECMM.Inventory.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ECMM.Inventory.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
