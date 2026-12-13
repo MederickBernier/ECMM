@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ECMM.ArchitectureTests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6cd6664d357b178ff3b973f40ea74755d1f32a95")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+73c15a4b4607d195aa40e6bad367753ebf77e76e")]
 [assembly: System.Reflection.AssemblyProductAttribute("ECMM.ArchitectureTests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ECMM.ArchitectureTests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

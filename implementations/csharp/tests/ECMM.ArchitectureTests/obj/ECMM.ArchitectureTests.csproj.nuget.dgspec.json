@@ -718,6 +718,9 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
+              "F:\\ECMM\\implementations\\csharp\\src\\ECMM.Catalog\\ECMM.Catalog.csproj": {
+                "projectPath": "F:\\ECMM\\implementations\\csharp\\src\\ECMM.Catalog\\ECMM.Catalog.csproj"
+              },
               "F:\\ECMM\\implementations\\csharp\\src\\ECMM.Inventory\\ECMM.Inventory.csproj": {
                 "projectPath": "F:\\ECMM\\implementations\\csharp\\src\\ECMM.Inventory\\ECMM.Inventory.csproj"
               }

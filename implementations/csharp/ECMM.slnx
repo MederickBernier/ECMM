@@ -9,5 +9,6 @@
     <Project Path="tests/ECMM.ArchitectureTests/ECMM.ArchitectureTests.csproj" />
     <Project Path="tests/ECMM.Catalog.Tests/ECMM.Catalog.Tests.csproj" />
     <Project Path="tests/ECMM.Inventory.Tests/ECMM.Inventory.Tests.csproj" />
+    <Project Path="tests/ECMM.Orders.Tests/ECMM.Orders.Tests.csproj" />
   </Folder>
 </Solution>

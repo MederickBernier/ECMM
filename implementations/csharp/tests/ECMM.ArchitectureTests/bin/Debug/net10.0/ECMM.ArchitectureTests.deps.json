@@ -414,6 +414,7 @@
       },
       "ECMM.Orders/1.0.0": {
         "dependencies": {
+          "ECMM.Catalog": "1.0.0",
           "ECMM.Inventory": "1.0.0"
         },
         "runtime": {

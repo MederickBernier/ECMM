@@ -2,6 +2,16 @@
   "version": 4,
   "targets": {
     "net10.0": {
+      "ECMM.Catalog/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/ECMM.Catalog.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/ECMM.Catalog.dll": {}
+        }
+      },
       "ECMM.Inventory/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
@@ -15,6 +25,11 @@
     }
   },
   "libraries": {
+    "ECMM.Catalog/1.0.0": {
+      "type": "project",
+      "path": "../ECMM.Catalog/ECMM.Catalog.csproj",
+      "msbuildProject": "../ECMM.Catalog/ECMM.Catalog.csproj"
+    },
     "ECMM.Inventory/1.0.0": {
       "type": "project",
       "path": "../ECMM.Inventory/ECMM.Inventory.csproj",
@@ -23,6 +38,7 @@
   },
   "projectFileDependencyGroups": {
     "net10.0": [
+      "ECMM.Catalog >= 1.0.0",
       "ECMM.Inventory >= 1.0.0"
     ]
   },
@@ -60,6 +76,9 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
+            "F:\\ECMM\\implementations\\csharp\\src\\ECMM.Catalog\\ECMM.Catalog.csproj": {
+              "projectPath": "F:\\ECMM\\implementations\\csharp\\src\\ECMM.Catalog\\ECMM.Catalog.csproj"
+            },
             "F:\\ECMM\\implementations\\csharp\\src\\ECMM.Inventory\\ECMM.Inventory.csproj": {
               "projectPath": "F:\\ECMM\\implementations\\csharp\\src\\ECMM.Inventory\\ECMM.Inventory.csproj"
             }

@@ -8,10 +8,19 @@
     ".NETCoreApp,Version=v10.0": {
       "ECMM.Orders/1.0.0": {
         "dependencies": {
+          "ECMM.Catalog": "1.0.0",
           "ECMM.Inventory": "1.0.0"
         },
         "runtime": {
           "ECMM.Orders.dll": {}
+        }
+      },
+      "ECMM.Catalog/1.0.0": {
+        "runtime": {
+          "ECMM.Catalog.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
         }
       },
       "ECMM.Inventory/1.0.0": {
@@ -26,6 +35,11 @@
   },
   "libraries": {
     "ECMM.Orders/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "ECMM.Catalog/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

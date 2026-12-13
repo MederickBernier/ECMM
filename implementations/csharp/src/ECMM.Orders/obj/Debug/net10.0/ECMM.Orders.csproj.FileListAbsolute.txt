@@ -14,3 +14,5 @@ F:\ECMM\implementations\csharp\src\ECMM.Orders\bin\Debug\net10.0\ECMM.Inventory.
 F:\ECMM\implementations\csharp\src\ECMM.Orders\bin\Debug\net10.0\ECMM.Inventory.pdb
 F:\ECMM\implementations\csharp\src\ECMM.Orders\obj\Debug\net10.0\ECMM.Orders.csproj.AssemblyReference.cache
 F:\ECMM\implementations\csharp\src\ECMM.Orders\obj\Debug\net10.0\ECMM.Ord.7D4123CC.Up2Date
+F:\ECMM\implementations\csharp\src\ECMM.Orders\bin\Debug\net10.0\ECMM.Catalog.dll
+F:\ECMM\implementations\csharp\src\ECMM.Orders\bin\Debug\net10.0\ECMM.Catalog.pdb

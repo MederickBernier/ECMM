@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ECMM.Inventory\ECMM.Inventory.csproj" />
+    <ProjectReference Include="..\ECMM.Catalog\ECMM.Catalog.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
