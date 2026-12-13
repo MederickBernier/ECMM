@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ECMM.Orders")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+80c93980d69b59a8256b4438c307e2fde36f40df")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b70b4e8a5ff781783dae8d0d453fe7c9b03d9079")]
 [assembly: System.Reflection.AssemblyProductAttribute("ECMM.Orders")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ECMM.Orders")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

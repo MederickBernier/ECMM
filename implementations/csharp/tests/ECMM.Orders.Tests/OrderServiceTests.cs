@@ -85,7 +85,10 @@ public sealed class OrderServiceTests
 
         var inventory = new FakeInventory(availableStock);
 
-        return new OrderService(catalog, inventory);
+        return new OrderService(
+            catalog,
+            inventory,
+            inventory);
     }
 
     private sealed class FakeCatalog(ProductInfo? product)
@@ -97,12 +100,51 @@ public sealed class OrderServiceTests
         }
     }
 
-    private sealed class FakeInventory(int availableStock)
-        : IInventoryReader
+    private sealed class FakeInventory(int availableStock) :
+    IInventoryReader,
+    IInventoryReservation
     {
+        private int _available = availableStock;
+
         public int GetAvailableQuantity(Guid productId)
         {
-            return availableStock;
+            return _available;
         }
+
+        public bool TryReserve(Guid productId, int quantity)
+        {
+            if (_available < quantity)
+            {
+                return false;
+            }
+
+            _available -= quantity;
+
+            return true;
+        }
+    }
+
+    [Fact]
+    public void CreateOrder_reserves_requested_stock()
+    {
+        var productId = Guid.NewGuid();
+
+        var catalog = new FakeCatalog(
+            new ProductInfo(
+                productId,
+                "Test Product",
+                25m));
+
+        var inventory = new FakeInventory(10);
+
+        var service = new OrderService(
+            catalog,
+            inventory,
+            inventory);
+
+        var order = service.CreateOrder(productId, 4);
+
+        Assert.Equal(4, order.Quantity);
+        Assert.Equal(6, inventory.GetAvailableQuantity(productId));
     }
 }

@@ -31,15 +31,20 @@ var products = new[]
 
 IProductCatalog catalog = new ProductCatalog(products);
 
-IInventoryReader inventory = new InventoryService(
+var inventoryService = new InventoryService(
     new Dictionary<Guid, int>
     {
         [productId] = 10
     });
 
+IInventoryReader inventoryReader = inventoryService;
+
+IInventoryReservation inventoryReservation = inventoryService;
+
 IOrderService orders = new OrderService(
     catalog,
-    inventory);
+    inventoryReader,
+    inventoryReservation);
 
 // ---------------------------------------------------------
 // Execute business workflow

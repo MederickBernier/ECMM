@@ -2,11 +2,16 @@ using ECMM.Inventory.Contracts;
 
 namespace ECMM.Inventory.Internal;
 
-public sealed class InventoryService : IInventoryReader
+public sealed class InventoryService :
+    IInventoryReader,
+    IInventoryReservation
 {
-    private readonly IReadOnlyDictionary<Guid, int> _stock;
+    private readonly object _sync = new();
 
-    public InventoryService(IReadOnlyDictionary<Guid, int> initialStock)
+    private readonly Dictionary<Guid, int> _availableStock;
+
+    public InventoryService(
+        IReadOnlyDictionary<Guid, int> initialStock)
     {
         ArgumentNullException.ThrowIfNull(initialStock);
 
@@ -27,10 +32,51 @@ public sealed class InventoryService : IInventoryReader
             }
         }
 
-        _stock = new Dictionary<Guid, int>(initialStock);
+        _availableStock = new Dictionary<Guid, int>(initialStock);
     }
 
     public int GetAvailableQuantity(Guid productId)
+    {
+        ValidateProductId(productId);
+
+        lock (_sync)
+        {
+            return _availableStock.GetValueOrDefault(productId);
+        }
+    }
+
+    public bool TryReserve(Guid productId, int quantity)
+    {
+        ValidateProductId(productId);
+
+        if (quantity <= 0)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(quantity),
+                "Reservation quantity must be positive.");
+        }
+
+        lock (_sync)
+        {
+            if (!_availableStock.TryGetValue(
+                    productId,
+                    out var available))
+            {
+                return false;
+            }
+
+            if (available < quantity)
+            {
+                return false;
+            }
+
+            _availableStock[productId] = available - quantity;
+
+            return true;
+        }
+    }
+
+    private static void ValidateProductId(Guid productId)
     {
         if (productId == Guid.Empty)
         {
@@ -38,7 +84,5 @@ public sealed class InventoryService : IInventoryReader
                 "Product identifier cannot be empty.",
                 nameof(productId));
         }
-
-        return _stock.GetValueOrDefault(productId);
     }
 }

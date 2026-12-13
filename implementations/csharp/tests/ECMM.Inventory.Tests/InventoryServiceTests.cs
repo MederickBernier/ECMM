@@ -69,4 +69,92 @@ public sealed class InventoryServiceTests
             0,
             inventory.GetAvailableQuantity(productId));
     }
+
+    [Fact]
+    public void TryReserve_reduces_available_stock()
+    {
+        var productId = Guid.NewGuid();
+
+        var inventory = new InventoryService(
+            new Dictionary<Guid, int>
+            {
+                [productId] = 10
+            });
+
+        var reserved = inventory.TryReserve(productId, 4);
+
+        Assert.True(reserved);
+        Assert.Equal(6, inventory.GetAvailableQuantity(productId));
+    }
+
+    [Fact]
+    public void TryReserve_rejects_insufficient_stock()
+    {
+        var productId = Guid.NewGuid();
+
+        var inventory = new InventoryService(
+            new Dictionary<Guid, int>
+            {
+                [productId] = 3
+            });
+
+        var reserved = inventory.TryReserve(productId, 5);
+
+        Assert.False(reserved);
+        Assert.Equal(3, inventory.GetAvailableQuantity(productId));
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void TryReserve_rejects_invalid_quantity(int quantity)
+    {
+        var inventory = new InventoryService(
+            new Dictionary<Guid, int>());
+
+        Assert.Throws<ArgumentOutOfRangeException>(
+            () => inventory.TryReserve(Guid.NewGuid(), quantity));
+    }
+
+    [Fact]
+    public void TryReserve_returns_false_for_unknown_product()
+    {
+        var inventory = new InventoryService(
+            new Dictionary<Guid, int>());
+
+        var reserved = inventory.TryReserve(Guid.NewGuid(), 1);
+
+        Assert.False(reserved);
+    }
+
+    [Fact]
+    public void TryReserve_rejects_empty_product_identifier()
+    {
+        var inventory = new InventoryService(
+            new Dictionary<Guid, int>());
+
+        Assert.Throws<ArgumentException>(
+            () => inventory.TryReserve(Guid.Empty, 1));
+    }
+
+    [Fact]
+    public async Task Concurrent_reservations_cannot_exceed_stock()
+    {
+        var productId = Guid.NewGuid();
+
+        var inventory = new InventoryService(
+            new Dictionary<Guid, int>
+            {
+                [productId] = 10
+            });
+
+        var attempts = Enumerable.Range(0, 100)
+            .Select(_ => Task.Run(
+                () => inventory.TryReserve(productId, 1)));
+
+        var results = await Task.WhenAll(attempts);
+
+        Assert.Equal(10, results.Count(success => success));
+        Assert.Equal(0, inventory.GetAvailableQuantity(productId));
+    }
 }

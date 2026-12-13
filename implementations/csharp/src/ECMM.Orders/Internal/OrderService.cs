@@ -7,17 +7,22 @@ namespace ECMM.Orders.Internal;
 public sealed class OrderService : IOrderService
 {
     private readonly IProductCatalog _catalog;
-    private readonly IInventoryReader _inventory;
+    private readonly IInventoryReader _inventoryReader;
+    private readonly IInventoryReservation _inventoryReservation;
 
     public OrderService(
         IProductCatalog catalog,
-        IInventoryReader inventory)
+        IInventoryReader inventoryReader,
+        IInventoryReservation inventoryReservation)
     {
         _catalog = catalog
             ?? throw new ArgumentNullException(nameof(catalog));
 
-        _inventory = inventory
-            ?? throw new ArgumentNullException(nameof(inventory));
+        _inventoryReader = inventoryReader
+            ?? throw new ArgumentNullException(nameof(inventoryReader));
+
+        _inventoryReservation = inventoryReservation
+            ?? throw new ArgumentNullException(nameof(inventoryReservation));
     }
 
     public OrderInfo CreateOrder(Guid productId, int quantity)
@@ -33,7 +38,7 @@ public sealed class OrderService : IOrderService
         {
             throw new ArgumentOutOfRangeException(
                 nameof(quantity),
-                "Order quantity must be greater than zero.");
+                "Order quantity must be positive.");
         }
 
         var product = _catalog.GetProduct(productId);
@@ -43,10 +48,11 @@ public sealed class OrderService : IOrderService
             throw new ProductNotFoundException(productId);
         }
 
-        var available = _inventory.GetAvailableQuantity(productId);
-
-        if (available < quantity)
+        if (!_inventoryReservation.TryReserve(productId, quantity))
         {
+            var available =
+                _inventoryReader.GetAvailableQuantity(productId);
+
             throw new InsufficientStockException(
                 productId,
                 quantity,
