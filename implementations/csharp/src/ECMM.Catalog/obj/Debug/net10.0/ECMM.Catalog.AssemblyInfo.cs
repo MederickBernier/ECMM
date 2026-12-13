@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ECMM.Catalog")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bc15d6253125886c61cd3f72c5dc65ac81575fde")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6cd6664d357b178ff3b973f40ea74755d1f32a95")]
 [assembly: System.Reflection.AssemblyProductAttribute("ECMM.Catalog")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ECMM.Catalog")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
