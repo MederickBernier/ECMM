@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ECMM.Catalog/ECMM.Catalog.csproj" />
+    <Project Path="src/ECMM.Host/ECMM.Host.csproj" />
+    <Project Path="src/ECMM.Inventory/ECMM.Inventory.csproj" />
+    <Project Path="src/ECMM.Orders/ECMM.Orders.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ECMM.ArchitectureTests/ECMM.ArchitectureTests.csproj" />
+  </Folder>
+</Solution>

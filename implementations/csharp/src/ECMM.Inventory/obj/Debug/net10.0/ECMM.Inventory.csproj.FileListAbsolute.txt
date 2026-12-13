@@ -1,0 +1,12 @@
+F:\ECMM\implementations\csharp\src\ECMM.Inventory\bin\Debug\net10.0\ECMM.Inventory.deps.json
+F:\ECMM\implementations\csharp\src\ECMM.Inventory\bin\Debug\net10.0\ECMM.Inventory.dll
+F:\ECMM\implementations\csharp\src\ECMM.Inventory\bin\Debug\net10.0\ECMM.Inventory.pdb
+F:\ECMM\implementations\csharp\src\ECMM.Inventory\obj\Debug\net10.0\ECMM.Inventory.GeneratedMSBuildEditorConfig.editorconfig
+F:\ECMM\implementations\csharp\src\ECMM.Inventory\obj\Debug\net10.0\ECMM.Inventory.AssemblyInfoInputs.cache
+F:\ECMM\implementations\csharp\src\ECMM.Inventory\obj\Debug\net10.0\ECMM.Inventory.AssemblyInfo.cs
+F:\ECMM\implementations\csharp\src\ECMM.Inventory\obj\Debug\net10.0\ECMM.Inventory.csproj.CoreCompileInputs.cache
+F:\ECMM\implementations\csharp\src\ECMM.Inventory\obj\Debug\net10.0\ECMM.Inventory.sourcelink.json
+F:\ECMM\implementations\csharp\src\ECMM.Inventory\obj\Debug\net10.0\ECMM.Inventory.dll
+F:\ECMM\implementations\csharp\src\ECMM.Inventory\obj\Debug\net10.0\refint\ECMM.Inventory.dll
+F:\ECMM\implementations\csharp\src\ECMM.Inventory\obj\Debug\net10.0\ECMM.Inventory.pdb
+F:\ECMM\implementations\csharp\src\ECMM.Inventory\obj\Debug\net10.0\ref\ECMM.Inventory.dll

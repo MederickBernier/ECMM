@@ -1,0 +1,12 @@
+F:\ECMM\implementations\csharp\src\ECMM.Orders\bin\Debug\net10.0\ECMM.Orders.deps.json
+F:\ECMM\implementations\csharp\src\ECMM.Orders\bin\Debug\net10.0\ECMM.Orders.dll
+F:\ECMM\implementations\csharp\src\ECMM.Orders\bin\Debug\net10.0\ECMM.Orders.pdb
+F:\ECMM\implementations\csharp\src\ECMM.Orders\obj\Debug\net10.0\ECMM.Orders.GeneratedMSBuildEditorConfig.editorconfig
+F:\ECMM\implementations\csharp\src\ECMM.Orders\obj\Debug\net10.0\ECMM.Orders.AssemblyInfoInputs.cache
+F:\ECMM\implementations\csharp\src\ECMM.Orders\obj\Debug\net10.0\ECMM.Orders.AssemblyInfo.cs
+F:\ECMM\implementations\csharp\src\ECMM.Orders\obj\Debug\net10.0\ECMM.Orders.csproj.CoreCompileInputs.cache
+F:\ECMM\implementations\csharp\src\ECMM.Orders\obj\Debug\net10.0\ECMM.Orders.sourcelink.json
+F:\ECMM\implementations\csharp\src\ECMM.Orders\obj\Debug\net10.0\ECMM.Orders.dll
+F:\ECMM\implementations\csharp\src\ECMM.Orders\obj\Debug\net10.0\refint\ECMM.Orders.dll
+F:\ECMM\implementations\csharp\src\ECMM.Orders\obj\Debug\net10.0\ECMM.Orders.pdb
+F:\ECMM\implementations\csharp\src\ECMM.Orders\obj\Debug\net10.0\ref\ECMM.Orders.dll

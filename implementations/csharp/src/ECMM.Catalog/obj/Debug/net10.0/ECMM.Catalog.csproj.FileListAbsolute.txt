@@ -1,0 +1,12 @@
+F:\ECMM\implementations\csharp\src\ECMM.Catalog\bin\Debug\net10.0\ECMM.Catalog.deps.json
+F:\ECMM\implementations\csharp\src\ECMM.Catalog\bin\Debug\net10.0\ECMM.Catalog.dll
+F:\ECMM\implementations\csharp\src\ECMM.Catalog\bin\Debug\net10.0\ECMM.Catalog.pdb
+F:\ECMM\implementations\csharp\src\ECMM.Catalog\obj\Debug\net10.0\ECMM.Catalog.GeneratedMSBuildEditorConfig.editorconfig
+F:\ECMM\implementations\csharp\src\ECMM.Catalog\obj\Debug\net10.0\ECMM.Catalog.AssemblyInfoInputs.cache
+F:\ECMM\implementations\csharp\src\ECMM.Catalog\obj\Debug\net10.0\ECMM.Catalog.AssemblyInfo.cs
+F:\ECMM\implementations\csharp\src\ECMM.Catalog\obj\Debug\net10.0\ECMM.Catalog.csproj.CoreCompileInputs.cache
+F:\ECMM\implementations\csharp\src\ECMM.Catalog\obj\Debug\net10.0\ECMM.Catalog.sourcelink.json
+F:\ECMM\implementations\csharp\src\ECMM.Catalog\obj\Debug\net10.0\ECMM.Catalog.dll
+F:\ECMM\implementations\csharp\src\ECMM.Catalog\obj\Debug\net10.0\refint\ECMM.Catalog.dll
+F:\ECMM\implementations\csharp\src\ECMM.Catalog\obj\Debug\net10.0\ECMM.Catalog.pdb
+F:\ECMM\implementations\csharp\src\ECMM.Catalog\obj\Debug\net10.0\ref\ECMM.Catalog.dll
